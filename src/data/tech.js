@@ -1,35 +1,70 @@
-export const technologies = {
-  Languages: [
-    'Java',
-    'JavaScript',
-    'TypeScript',
-    'SQL',
-    'HTML',
-    'CSS'
-  ],
-  Frontend: [
-    'React',
-    'Vite',
-    'Tailwind CSS',
-    'Framer Motion'
-  ],
-  Backend: [
-    'Node.js',
-    'Express.js'
-  ],
-  Databases: [
-    'MongoDB',
-    'PostgreSQL'
-  ],
-  Deployment: [
-    'Vercel',
-    'Render'
-  ],
-  Tools: [
-    'Git',
-    'GitHub',
-    'VS Code',
-    'Postman',
-    'npm'
-  ]
-};
+export const techGroups = [
+  {
+    id: 'languages',
+    number: '01',
+    category: 'Languages',
+    tabLabel: 'Languages',
+    summary: 'Core & systems syntax',
+    items: [
+      { id: 'c', name: 'C', color: '#A8B9CC' },
+      { id: 'python', name: 'Python', color: '#3776AB' },
+      { id: 'java', name: 'Java', color: '#007396' },
+      { id: 'javascript', name: 'JavaScript', color: '#F7DF1E' },
+      { id: 'typescript', name: 'TypeScript', color: '#3178C6' },
+    ],
+  },
+  {
+    id: 'frontend',
+    number: '02',
+    category: 'Frontend',
+    tabLabel: 'Frontend',
+    summary: 'Interfaces & styling',
+    items: [
+      { id: 'html', name: 'HTML', color: '#E34F26' },
+      { id: 'css', name: 'CSS', color: '#1572B6' },
+      { id: 'react', name: 'React', color: '#61DAFB' },
+      { id: 'tailwind', name: 'Tailwind CSS', color: '#06B6D4' },
+    ],
+  },
+  {
+    id: 'backend-data',
+    number: '03',
+    category: 'Backend & Data',
+    tabLabel: 'Backend & Data',
+    summary: 'APIs & persistence',
+    items: [
+      { id: 'nodejs', name: 'Node.js', color: '#339933' },
+      { id: 'express', name: 'Express', color: '#FAFAFA' },
+      { id: 'mysql', name: 'MySQL', color: '#4479A1' },
+      { id: 'mongodb', name: 'MongoDB', color: '#47A248' },
+      { id: 'firebase', name: 'Firebase', color: '#FFCA28' },
+    ],
+  },
+  {
+    id: 'devops-cloud',
+    number: '04',
+    category: 'DevOps & Cloud',
+    tabLabel: 'DevOps & Cloud',
+    summary: 'Containers, CI & deploy',
+    items: [
+      { id: 'docker', name: 'Docker', color: '#2496ED' },
+      { id: 'linux', name: 'Linux', color: '#FCC624' },
+      { id: 'actions', name: 'Actions', color: '#2088FF' },
+      { id: 'vercel', name: 'Vercel', color: '#FAFAFA' },
+      { id: 'render', name: 'Render', color: '#46E3B7' },
+    ],
+  },
+  {
+    id: 'tools',
+    number: '05',
+    category: 'Workflow & Tools',
+    tabLabel: 'Tools',
+    summary: 'VCS & daily tooling',
+    items: [
+      { id: 'git', name: 'Git', color: '#F05032' },
+      { id: 'github', name: 'GitHub', color: '#FAFAFA' },
+      { id: 'vscode', name: 'VS Code', color: '#007ACC' },
+      { id: 'postman', name: 'Postman', color: '#FF6C37' },
+    ],
+  },
+];
