@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <PageTransition>
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100vh-6rem)] flex items-center overflow-hidden">
+      <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden">
         <GridBackground />
         <Container className="w-full relative z-10 flex">
           <div className="flex flex-col lg:flex-row items-stretch w-full gap-12 lg:gap-8">

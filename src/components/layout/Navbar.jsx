@@ -35,25 +35,25 @@ export default function Navbar() {
     <header
       className={classNames(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out',
-        scrolled ? 'bg-bg-dark/60 backdrop-blur-xl border-b border-white/5 py-4 shadow-[0_4px_30px_rgba(0,0,0,0.1)]' : 'bg-transparent py-6'
+        scrolled ? 'bg-bg-dark/60 backdrop-blur-xl border-b border-white/5 py-2 shadow-[0_4px_30px_rgba(0,0,0,0.1)]' : 'bg-transparent py-3'
       )}
     >
       <Container className="flex items-center justify-between">
         {/* Logo */}
         <Link 
           to="/" 
-          className="flex items-center justify-center w-10 h-10 border border-white/10 rounded-xl text-sm font-semibold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+          className="flex items-center justify-center w-8 h-8 border border-white/10 rounded-lg text-xs font-semibold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
         >
           VK
         </Link>
 
         {/* Center Links */}
-        <nav className="hidden md:flex items-center gap-2">
+        <nav className="hidden md:flex items-center gap-1.5">
           {links.map((link) => (
             <NavLink
               key={link.name}
               to={link.path}
-              className="relative px-4 py-2 text-sm transition-colors text-text-secondary hover:text-white"
+              className="relative px-3 py-1 text-[13px] transition-colors text-text-secondary hover:text-white"
             >
               {({ isActive }) => (
                 <>
@@ -61,7 +61,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="navbar-indicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1px] bg-white mx-4"
+                      className="absolute bottom-0 left-0 right-0 h-[1px] bg-white mx-3"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -75,7 +75,7 @@ export default function Navbar() {
         <div className="relative">
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="px-4 py-2 text-sm font-medium border border-white/10 rounded-full hover:bg-white/5 hover:border-white/20 transition-all duration-300"
+            className="px-3 py-1 text-[13px] font-medium border border-white/10 rounded-full hover:bg-white/5 hover:border-white/20 transition-all duration-300"
           >
             Connect
           </button>

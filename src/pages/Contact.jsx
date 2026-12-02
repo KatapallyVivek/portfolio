@@ -14,7 +14,7 @@ const contactLinks = [
 export default function Contact() {
   return (
     <PageTransition>
-      <section className="py-24 md:py-32 min-h-[calc(100vh-6rem)] flex items-center">
+      <section className="py-24 md:py-32 min-h-[calc(100vh-4rem)] flex items-center">
         <Container className="w-full">
           <AnimatedSection>
             <div className="max-w-4xl">
