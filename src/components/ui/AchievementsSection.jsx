@@ -3,11 +3,18 @@ import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { achievements } from '../../data/achievements';
 import Container from '../layout/Container';
+import AchievementsVisual from './AchievementsVisual';
 import CertificateModal from './CertificateModal';
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
-function AchievementRow({ achievement, index, onViewCertificate }) {
+function AchievementRow({
+  achievement,
+  index,
+  isHighlighted,
+  onActivate,
+  onViewCertificate,
+}) {
   return (
     <motion.li
       initial={{ opacity: 0, y: 14 }}
@@ -18,16 +25,28 @@ function AchievementRow({ achievement, index, onViewCertificate }) {
         delay: index * 0.08,
         ease: EASE_OUT_EXPO,
       }}
-      className="group relative border-t border-white/10 py-6 md:py-7 pl-4 sm:pl-5 transition-colors duration-300 hover:bg-white/[0.015]"
+      onMouseEnter={() => onActivate(achievement.id)}
+      onFocus={() => onActivate(achievement.id)}
+      className={`group relative border-t border-white/10 py-6 md:py-7 pl-4 sm:pl-5 transition-colors duration-300 ${
+        isHighlighted ? 'bg-white/[0.02]' : 'hover:bg-white/[0.015]'
+      }`}
     >
       <span
         aria-hidden="true"
-        className="absolute left-0 top-6 bottom-6 w-[2px] bg-white/70 origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-300 ease-out"
+        className={`absolute left-0 top-6 bottom-6 w-[2px] bg-white/70 origin-center transition-transform duration-300 ease-out ${
+          isHighlighted ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'
+        }`}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-y-2.5 sm:gap-x-6 items-baseline">
         <div className="sm:col-span-3 flex items-baseline gap-3 sm:block">
-          <span className="font-mono text-xs tracking-widest text-text-muted group-hover:text-text-primary transition-colors duration-300">
+          <span
+            className={`font-mono text-xs tracking-widest transition-colors duration-300 ${
+              isHighlighted
+                ? 'text-text-primary'
+                : 'text-text-muted group-hover:text-text-primary'
+            }`}
+          >
             {achievement.number}
           </span>
           <span aria-hidden="true" className="text-white/20 sm:hidden">
@@ -99,6 +118,7 @@ function AchievementRow({ achievement, index, onViewCertificate }) {
 
 export default function AchievementsSection() {
   const [selectedAchievement, setSelectedAchievement] = useState(null);
+  const [activeId, setActiveId] = useState(achievements[0]?.id ?? null);
   const handleCloseModal = useCallback(() => setSelectedAchievement(null), []);
 
   return (
@@ -129,6 +149,19 @@ export default function AchievementsSection() {
                 Highlights from my engineering journey.
               </p>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
+            >
+              <AchievementsVisual
+                achievements={achievements}
+                activeId={activeId}
+                onSelect={setActiveId}
+              />
+            </motion.div>
           </div>
 
           <div className="lg:col-span-8">
@@ -138,6 +171,8 @@ export default function AchievementsSection() {
                   key={achievement.id}
                   achievement={achievement}
                   index={index}
+                  isHighlighted={achievement.id === activeId}
+                  onActivate={setActiveId}
                   onViewCertificate={setSelectedAchievement}
                 />
               ))}
