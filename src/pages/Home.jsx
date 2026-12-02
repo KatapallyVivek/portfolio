@@ -7,8 +7,7 @@ import SectionTitle from '../components/ui/SectionTitle';
 import ProjectCard from '../components/ui/ProjectCard';
 import HeroWorkspace from '../components/ui/HeroWorkspace';
 import { projects } from '../data/projects';
-import { achievements } from '../data/achievements';
-import { motion } from 'framer-motion';
+import AchievementsSection from '../components/ui/AchievementsSection';
 import EducationSection from '../components/ui/EducationSection';
 import TechStack from '../components/ui/TechStack';
 
@@ -73,72 +72,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Achievements Section */}
-      <section className="py-24 md:py-32 border-t border-white/5">
-        <Container>
-          <AnimatedSection>
-            <SectionTitle 
-              title="Achievements" 
-              subtitle="Highlights from my engineering journey."
-            />
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16 perspective-1000">
-              {achievements.map((achievement, idx) => {
-                const Icon = achievement.icon;
-                return (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 30, rotateX: 15 }}
-                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.6, delay: idx * 0.15, type: 'spring', bounce: 0.4 }}
-                    whileHover={{ scale: 1.02, rotateY: idx === 0 ? 3 : -3, zIndex: 10 }}
-                    key={achievement.id} 
-                    className="relative group h-full"
-                  >
-                    {/* Animated Aura Glow */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-pulse"></div>
-                    
-                    <div className="relative h-full p-6 md:p-8 rounded-3xl border border-white/10 bg-[#111113]/90 backdrop-blur-2xl shadow-xl overflow-hidden flex flex-col justify-between">
-                      
-                      {/* Decorative Background Element */}
-                      <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition-colors duration-700 pointer-events-none"></div>
-
-                      <div className="relative z-10">
-                        <div className="flex justify-between items-start mb-6">
-                          <motion.div 
-                            animate={{ rotate: [0, 10, -10, 0] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: idx }}
-                            className={`w-12 h-12 rounded-xl ${achievement.bgColor} flex items-center justify-center border ${achievement.borderColor} shadow-inner`}
-                          >
-                            <Icon className={`text-2xl ${achievement.color}`} />
-                          </motion.div>
-                          <span className={`px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full border ${achievement.borderColor} ${achievement.color} bg-black/50 backdrop-blur-md`}>
-                            {achievement.badge}
-                          </span>
-                        </div>
-                        
-                        <h3 className="text-xl lg:text-2xl font-bold text-white mb-2 tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/50 transition-all duration-300">
-                          {achievement.title}
-                        </h3>
-                        
-                        <div className="font-mono text-xs text-blue-400/80 mb-5 flex flex-wrap items-center gap-2">
-                          <span>{achievement.event}</span>
-                          <span className="w-1 h-1 rounded-full bg-white/20"></span>
-                          <span className="text-white/40">{achievement.organization}</span>
-                        </div>
-                      </div>
-
-                      <p className="text-text-secondary leading-relaxed text-sm relative z-10 mt-auto">
-                        {achievement.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </AnimatedSection>
-        </Container>
-      </section>
+      <AchievementsSection />
 
       <EducationSection />
 
